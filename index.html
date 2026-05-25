@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="عيد أضحى مبارك - تهنئة عيد الأضحى المبارك" />
+  <title>عيد أضحى مبارك</title>
+
+  <!-- Google Fonts: Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <div class="loader__crescent">
+        <!-- Crescent SVG -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="crescentGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f0c060"/>
+              <stop offset="100%" stop-color="#c8860a"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="url(#crescentGrad)"/>
+          <circle cx="80" cy="48" r="40" fill="#0d1f0f"/>
+        </svg>
+      </div>
+      <p class="loader__text">بسم الله الرحمن الرحيم</p>
+      <div class="loader__dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       STARS CANVAS (background particles)
+  ══════════════════════════════════════════ -->
+  <canvas id="starsCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       FLOATING LANTERNS
+  ══════════════════════════════════════════ -->
+  <div class="lanterns-container" aria-hidden="true">
+    <div class="lantern lantern--1">
+      <svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lg1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe066" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#c8860a" stop-opacity="0.7"/>
+          </radialGradient>
+        </defs>
+        <rect x="10" y="18" width="40" height="64" rx="8" fill="url(#lg1)" opacity="0.85"/>
+        <rect x="18" y="10" width="24" height="10" rx="3" fill="#b8750a"/>
+        <line x1="30" y1="0" x2="30" y2="10" stroke="#b8750a" stroke-width="2"/>
+        <line x1="10" y1="30" x2="50" y2="30" stroke="#b8750a" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="50" x2="50" y2="50" stroke="#b8750a" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="70" x2="50" y2="70" stroke="#b8750a" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="30" cy="50" rx="10" ry="10" fill="#fff8cc" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="lantern lantern--2">
+      <svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lg2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff9f40" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#b84000" stop-opacity="0.7"/>
+          </radialGradient>
+        </defs>
+        <rect x="10" y="18" width="40" height="64" rx="8" fill="url(#lg2)" opacity="0.85"/>
+        <rect x="18" y="10" width="24" height="10" rx="3" fill="#8b3000"/>
+        <line x1="30" y1="0" x2="30" y2="10" stroke="#8b3000" stroke-width="2"/>
+        <line x1="10" y1="30" x2="50" y2="30" stroke="#8b3000" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="50" x2="50" y2="50" stroke="#8b3000" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="70" x2="50" y2="70" stroke="#8b3000" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="30" cy="50" rx="10" ry="10" fill="#fff0cc" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="lantern lantern--3">
+      <svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lg3" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe066" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#c8860a" stop-opacity="0.7"/>
+          </radialGradient>
+        </defs>
+        <rect x="10" y="18" width="40" height="64" rx="8" fill="url(#lg3)" opacity="0.85"/>
+        <rect x="18" y="10" width="24" height="10" rx="3" fill="#b8750a"/>
+        <line x1="30" y1="0" x2="30" y2="10" stroke="#b8750a" stroke-width="2"/>
+        <line x1="10" y1="30" x2="50" y2="30" stroke="#b8750a" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="50" x2="50" y2="50" stroke="#b8750a" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="70" x2="50" y2="70" stroke="#b8750a" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="30" cy="50" rx="10" ry="10" fill="#fff8cc" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION BAR (minimal)
+  ══════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation">
+    <div class="navbar__crescent">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+        <circle cx="20" cy="20" r="16" fill="#d4a017"/>
+        <circle cx="27" cy="15" r="13" fill="#0d2010"/>
+      </svg>
+    </div>
+    <span class="navbar__brand">عيد الأضحى</span>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Islamic geometric pattern overlay -->
+    <div class="hero__pattern" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="islamicPattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <!-- 8-point star -->
+            <g fill="none" stroke="#d4a01730" stroke-width="0.8">
+              <polygon points="40,5 48,20 64,20 52,30 56,46 40,37 24,46 28,30 16,20 32,20"/>
+              <polygon points="40,15 45,26 57,26 48,33 51,44 40,38 29,44 32,33 23,26 35,26" opacity="0.5"/>
+              <circle cx="40" cy="40" r="35" stroke-dasharray="4,4"/>
+              <circle cx="40" cy="40" r="20"/>
+              <line x1="5" y1="40" x2="75" y2="40"/>
+              <line x1="40" y1="5" x2="40" y2="75"/>
+              <line x1="12" y1="12" x2="68" y2="68"/>
+              <line x1="68" y1="12" x2="12" y2="68"/>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#islamicPattern)"/>
+      </svg>
+    </div>
+
+    <!-- Big Crescent Moon -->
+    <div class="hero__moon" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonGlow" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#fffbe6"/>
+            <stop offset="60%" stop-color="#f0c040"/>
+            <stop offset="100%" stop-color="#c8860a"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="100" cy="100" r="80" fill="url(#moonGlow)" filter="url(#glow)" opacity="0.95"/>
+        <circle cx="138" cy="78" r="65" fill="#0d2010"/>
+        <!-- Star beside moon -->
+        <polygon points="165,45 168,55 178,55 170,62 173,72 165,66 157,72 160,62 152,55 162,55"
+                 fill="#f0c040" filter="url(#glow)" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <!-- Dome silhouettes -->
+    <div class="hero__domes" aria-hidden="true">
+      <svg viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="domeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a3d20" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#0d2010" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+        <!-- Main mosque dome center -->
+        <ellipse cx="720" cy="260" rx="180" ry="60" fill="url(#domeGrad)"/>
+        <path d="M540,260 Q560,160 620,130 Q660,110 680,100 Q700,92 720,90 Q740,92 760,100 Q780,110 820,130 Q880,160 900,260Z" fill="url(#domeGrad)"/>
+        <!-- Minarets -->
+        <rect x="690" y="0" width="18" height="100" fill="#1a3d20" rx="2"/>
+        <ellipse cx="699" cy="0" rx="12" ry="18" fill="#2a5030"/>
+        <rect x="732" y="0" width="18" height="100" fill="#1a3d20" rx="2"/>
+        <ellipse cx="741" cy="0" rx="12" ry="18" fill="#2a5030"/>
+        <!-- Side domes -->
+        <path d="M200,300 Q210,240 240,210 Q270,185 300,180 Q330,175 360,180 Q390,185 410,210 Q430,235 440,300Z" fill="url(#domeGrad)" opacity="0.7"/>
+        <path d="M1000,300 Q1010,240 1040,210 Q1070,185 1100,180 Q1130,175 1160,180 Q1190,185 1210,210 Q1230,235 1240,300Z" fill="url(#domeGrad)" opacity="0.7"/>
+        <rect x="283" y="130" width="12" height="80" fill="#1a3d20" rx="2" opacity="0.7"/>
+        <ellipse cx="289" cy="130" rx="8" ry="14" fill="#2a5030" opacity="0.7"/>
+        <rect x="344" y="130" width="12" height="80" fill="#1a3d20" rx="2" opacity="0.7"/>
+        <ellipse cx="350" cy="130" rx="8" ry="14" fill="#2a5030" opacity="0.7"/>
+        <rect x="1083" y="130" width="12" height="80" fill="#1a3d20" rx="2" opacity="0.7"/>
+        <ellipse cx="1089" cy="130" rx="8" ry="14" fill="#2a5030" opacity="0.7"/>
+        <rect x="1144" y="130" width="12" height="80" fill="#1a3d20" rx="2" opacity="0.7"/>
+        <ellipse cx="1150" cy="130" rx="8" ry="14" fill="#2a5030" opacity="0.7"/>
+        <!-- Ground -->
+        <rect x="0" y="270" width="1440" height="30" fill="#0d2010"/>
+      </svg>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero__content">
+      <div class="hero__bismillah reveal">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <h1 class="hero__title reveal reveal--delay-1">عيد أضحى مبارك</h1>
+      <p class="hero__subtitle reveal reveal--delay-2">
+        تقبّل الله منّا ومنكم صالح الأعمال<br/>وكلّ عام وأنتم بخير وسعادة
+      </p>
+      <a href="#message" class="hero__cta reveal reveal--delay-3">
+        <span class="hero__cta-icon"><i class="fas fa-heart"></i></span>
+        عيدكم مبارك
+      </a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — EMOTIONAL MESSAGE
+  ══════════════════════════════════════════ -->
+  <section class="message-section" id="message">
+    <!-- Decorative divider -->
+    <div class="divider" aria-hidden="true">
+      <svg viewBox="0 0 800 40" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="20" x2="330" y2="20" stroke="#d4a017" stroke-width="1" opacity="0.5"/>
+        <polygon points="400,5 415,20 400,35 385,20" fill="none" stroke="#d4a017" stroke-width="1.5"/>
+        <circle cx="400" cy="20" r="4" fill="#d4a017"/>
+        <line x1="470" y1="20" x2="800" y2="20" stroke="#d4a017" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="message-section__container">
+      <div class="message-section__badge reveal">
+        <i class="fas fa-mosque"></i>
+        رسالة العيد
+      </div>
+
+      <h2 class="message-section__heading reveal reveal--delay-1">
+        في هذا اليوم المبارك…
+      </h2>
+
+      <div class="message-section__body">
+        <p class="message-section__paragraph reveal reveal--delay-2">
+          في هذا اليوم العظيم، يوم عيد الأضحى المبارك،
+          تتجدّد في القلوب معاني الوفاء والتضحية والإيمان،
+          ويرتفع الدعاء نحو السماء بكلّ خالص النية وصادق الرجاء.
+        </p>
+
+        <div class="message-section__gold-line reveal reveal--delay-2" aria-hidden="true"></div>
+
+        <p class="message-section__paragraph reveal reveal--delay-3">
+          إلى كلّ من تجمعنا بهم روابط الدم والمحبة والأخوّة،
+          إلى الآباء الذين علّمونا معنى الصمود، والأمهات اللواتي زرعن في قلوبنا الحنان،
+          إلى الأحبّة الذين تُزهر بهم الحياة وتحلو بصحبتهم اللحظات—
+          <em>كلّ عام وأنتم بألف خير.</em>
+        </p>
+
+        <p class="message-section__paragraph reveal reveal--delay-3">
+          قد يبعد الجسد أحياناً، لكنّ القلوب لا تعرف المسافات.
+          في هذا العيد أرسل إليكم أعطر التهاني وأصدق الأمنيات،
+          سائلاً المولى عزّ وجلّ أن يُلبس حياتكم ثوب العافية والسرور،
+          وأن يملأ بيوتكم بالبركات ويحفظ عليكم الأحبّاء.
+        </p>
+
+        <div class="message-section__gold-line reveal reveal--delay-3" aria-hidden="true"></div>
+
+        <p class="message-section__paragraph message-section__paragraph--poetic reveal reveal--delay-4">
+          تقبّل الله طاعاتنا، وغفر زلّاتنا، وجعل هذا العيد بداية عهد جديد
+          من الفرح والأمل والسلام — في القلوب، وفي البيوت، وبين الناس أجمعين.
+        </p>
+
+        <p class="message-section__closing reveal reveal--delay-4">
+          <i class="fas fa-star"></i>
+          عيد مبارك وسعيد
+          <i class="fas fa-star"></i>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — INTERACTIVE EID CARD
+  ══════════════════════════════════════════ -->
+  <section class="card-section" id="card">
+    <div class="card-section__container">
+      <div class="eid-card reveal">
+        <!-- Card top decoration -->
+        <div class="eid-card__top-ornament" aria-hidden="true">
+          <svg viewBox="0 0 400 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ornGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d4a017" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#d4a017" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#d4a017" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="30" x2="400" y2="30" stroke="url(#ornGrad)" stroke-width="1"/>
+            <circle cx="200" cy="30" r="6" fill="#d4a017"/>
+            <circle cx="160" cy="30" r="3" fill="#d4a017" opacity="0.6"/>
+            <circle cx="240" cy="30" r="3" fill="#d4a017" opacity="0.6"/>
+            <!-- Small stars -->
+            <polygon points="120,22 122,28 128,28 123,32 125,38 120,34 115,38 117,32 112,28 118,28" fill="#d4a017" opacity="0.5" transform="scale(0.6) translate(80,10)"/>
+            <polygon points="280,22 282,28 288,28 283,32 285,38 280,34 275,38 277,32 272,28 278,28" fill="#d4a017" opacity="0.5" transform="scale(0.6) translate(-68,10)"/>
+          </svg>
+        </div>
+
+        <!-- Card inner content -->
+        <div class="eid-card__content">
+          <!-- Animated mini moon -->
+          <div class="eid-card__moon" aria-hidden="true">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="cmg" cx="40%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#fffbe6"/>
+                  <stop offset="100%" stop-color="#d4a017"/>
+                </radialGradient>
+              </defs>
+              <circle cx="40" cy="40" r="30" fill="url(#cmg)"/>
+              <circle cx="54" cy="32" r="24" fill="#0d2814"/>
+            </svg>
+          </div>
+
+          <!-- Sheep Illustration -->
+          <div class="eid-card__sheep" aria-hidden="true">
+            <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="woolGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5f0e8"/>
+                  <stop offset="100%" stop-color="#d8ccb4"/>
+                </radialGradient>
+                <radialGradient id="faceGrad" cx="40%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#e8d9b8"/>
+                  <stop offset="100%" stop-color="#c4a878"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Body (fluffy wool) -->
+              <ellipse cx="110" cy="105" rx="68" ry="52" fill="url(#woolGrad)"/>
+              <!-- Wool bumps -->
+              <circle cx="75" cy="88" r="22" fill="url(#woolGrad)"/>
+              <circle cx="95" cy="76" r="24" fill="url(#woolGrad)"/>
+              <circle cx="118" cy="70" r="26" fill="url(#woolGrad)"/>
+              <circle cx="142" cy="76" r="24" fill="url(#woolGrad)"/>
+              <circle cx="160" cy="88" r="22" fill="url(#woolGrad)"/>
+              <circle cx="68" cy="105" r="20" fill="url(#woolGrad)"/>
+              <circle cx="152" cy="105" r="20" fill="url(#woolGrad)"/>
+
+              <!-- Legs -->
+              <rect x="80" y="148" width="14" height="28" rx="6" fill="#c4a878"/>
+              <rect x="100" y="150" width="14" height="26" rx="6" fill="#c4a878"/>
+              <rect x="120" y="150" width="14" height="26" rx="6" fill="#c4a878"/>
+              <rect x="140" y="148" width="14" height="28" rx="6" fill="#c4a878"/>
+              <!-- Hooves -->
+              <ellipse cx="87" cy="176" rx="7" ry="4" fill="#5a3e28"/>
+              <ellipse cx="107" cy="175" rx="7" ry="4" fill="#5a3e28"/>
+              <ellipse cx="127" cy="175" rx="7" ry="4" fill="#5a3e28"/>
+              <ellipse cx="147" cy="176" rx="7" ry="4" fill="#5a3e28"/>
+
+              <!-- Head -->
+              <ellipse cx="62" cy="88" rx="26" ry="22" fill="url(#faceGrad)"/>
+              <!-- Ear -->
+              <ellipse cx="48" cy="72" rx="8" ry="14" fill="#c4a878" transform="rotate(-20 48 72)"/>
+              <ellipse cx="48" cy="72" rx="5" ry="10" fill="#e8b4a0" transform="rotate(-20 48 72)" opacity="0.6"/>
+              <!-- Eye -->
+              <circle cx="68" cy="84" r="5" fill="#3a2810"/>
+              <circle cx="69" cy="83" r="2" fill="white" opacity="0.6"/>
+              <!-- Nostril -->
+              <ellipse cx="55" cy="95" rx="4" ry="3" fill="#a88060" opacity="0.6"/>
+              <!-- Smile -->
+              <path d="M52,100 Q60,106 68,100" fill="none" stroke="#8b6040" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- Horns -->
+              <path d="M60,68 Q50,52 42,46 Q52,44 58,58Z" fill="#8b7050" opacity="0.8"/>
+
+              <!-- Flower / Ribbon decoration for Eid -->
+              <circle cx="110" cy="82" r="10" fill="#d4a017" opacity="0.85"/>
+              <circle cx="110" cy="82" r="6" fill="#fff8cc"/>
+              <text x="110" y="86" font-size="9" text-anchor="middle" fill="#b8860b">★</text>
+
+              <!-- Tail -->
+              <ellipse cx="176" cy="108" rx="12" ry="10" fill="url(#woolGrad)"/>
+            </svg>
+          </div>
+
+          <div class="eid-card__text-block">
+            <h3 class="eid-card__title">كلّ عام وأنتم بخير</h3>
+            <p class="eid-card__message">
+              بمناسبة عيد الأضحى المبارك<br/>
+              نتمنى لكم عيداً يملؤه الفرح والسلام
+            </p>
+            <div class="eid-card__divider" aria-hidden="true"></div>
+            <p class="eid-card__prayer">
+              تقبّل الله منّا ومنكم
+            </p>
+          </div>
+        </div>
+
+        <!-- Card corner ornaments -->
+        <div class="eid-card__corner eid-card__corner--tl" aria-hidden="true">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L50,0 L0,50Z" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/><circle cx="10" cy="10" r="3" fill="#d4a017" opacity="0.6"/></svg>
+        </div>
+        <div class="eid-card__corner eid-card__corner--tr" aria-hidden="true">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><path d="M50,0 L0,0 L50,50Z" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/><circle cx="40" cy="10" r="3" fill="#d4a017" opacity="0.6"/></svg>
+        </div>
+        <div class="eid-card__corner eid-card__corner--bl" aria-hidden="true">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><path d="M0,50 L50,50 L0,0Z" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/><circle cx="10" cy="40" r="3" fill="#d4a017" opacity="0.6"/></svg>
+        </div>
+        <div class="eid-card__corner eid-card__corner--br" aria-hidden="true">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><path d="M50,50 L0,50 L50,0Z" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/><circle cx="40" cy="40" r="3" fill="#d4a017" opacity="0.6"/></svg>
+        </div>
+
+        <!-- Floating particles inside card -->
+        <div class="eid-card__particles" aria-hidden="true">
+          <span class="card-particle"></span>
+          <span class="card-particle"></span>
+          <span class="card-particle"></span>
+          <span class="card-particle"></span>
+          <span class="card-particle"></span>
+        </div>
+
+        <!-- Bottom ornament -->
+        <div class="eid-card__bottom-ornament" aria-hidden="true">
+          <svg viewBox="0 0 400 60" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="30" x2="400" y2="30" stroke="url(#ornGrad)" stroke-width="1"/>
+            <circle cx="200" cy="30" r="6" fill="#d4a017"/>
+            <circle cx="160" cy="30" r="3" fill="#d4a017" opacity="0.6"/>
+            <circle cx="240" cy="30" r="3" fill="#d4a017" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — ROTATING QUOTES
+  ══════════════════════════════════════════ -->
+  <section class="quotes-section" id="quotes">
+    <div class="quotes-section__container">
+      <div class="quotes-section__label reveal">
+        <i class="fas fa-feather-alt"></i>
+        أقوال وحِكَم
+      </div>
+
+      <div class="quotes-carousel" role="region" aria-label="أقوال العيد">
+        <div class="quotes-carousel__track">
+
+          <div class="quote-slide active">
+            <div class="quote-slide__ornament" aria-hidden="true">❝</div>
+            <p class="quote-slide__text">
+              العيد ليس لمن لبس الجديد، بل لمن أمِن الوعيد
+            </p>
+            <span class="quote-slide__attr">— حكمة إسلامية</span>
+          </div>
+
+          <div class="quote-slide">
+            <div class="quote-slide__ornament" aria-hidden="true">❝</div>
+            <p class="quote-slide__text">
+              أعظم هدية تُقدّمها في العيد هي ابتسامتك ودعاؤك لمن تُحب
+            </p>
+            <span class="quote-slide__attr">— من وحي العيد</span>
+          </div>
+
+          <div class="quote-slide">
+            <div class="quote-slide__ornament" aria-hidden="true">❝</div>
+            <p class="quote-slide__text">
+              في العيد تتجدّد الروابط، وتُغسل الضغائن، وتُزهر أشجار المحبة من جديد
+            </p>
+            <span class="quote-slide__attr">— من وحي التأمّل</span>
+          </div>
+
+          <div class="quote-slide">
+            <div class="quote-slide__ornament" aria-hidden="true">❝</div>
+            <p class="quote-slide__text">
+              يا عيدُ ما أجملك حين تجمع الشتاتَ تحت سقف واحد اسمه العائلة
+            </p>
+            <span class="quote-slide__attr">— خاطرة</span>
+          </div>
+
+          <div class="quote-slide">
+            <div class="quote-slide__ornament" aria-hidden="true">❝</div>
+            <p class="quote-slide__text">
+              التضحية درسٌ علّمنا إياه سيدنا إبراهيم: أن أعزّ ما تملك تضعه في يد الله
+            </p>
+            <span class="quote-slide__attr">— تأمّل في عيد الأضحى</span>
+          </div>
+
+        </div>
+
+        <!-- Navigation dots -->
+        <div class="quotes-carousel__dots" role="tablist">
+          <button class="dot active" role="tab" aria-label="اقتباس 1"></button>
+          <button class="dot" role="tab" aria-label="اقتباس 2"></button>
+          <button class="dot" role="tab" aria-label="اقتباس 3"></button>
+          <button class="dot" role="tab" aria-label="اقتباس 4"></button>
+          <button class="dot" role="tab" aria-label="اقتباس 5"></button>
+        </div>
+
+        <!-- Arrows -->
+        <div class="quotes-carousel__arrows">
+          <button class="arrow arrow--prev" aria-label="السابق"><i class="fas fa-chevron-right"></i></button>
+          <button class="arrow arrow--next" aria-label="التالي"><i class="fas fa-chevron-left"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — PRAYER / DUA PANEL
+  ══════════════════════════════════════════ -->
+  <section class="prayer-section" id="prayer">
+    <div class="prayer-section__bg-pattern" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="prayPattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#d4a01718" stroke-width="0.8">
+              <circle cx="50" cy="50" r="40"/>
+              <circle cx="50" cy="50" r="25"/>
+              <circle cx="50" cy="50" r="10"/>
+              <line x1="50" y1="10" x2="50" y2="90"/>
+              <line x1="10" y1="50" x2="90" y2="50"/>
+              <line x1="22" y1="22" x2="78" y2="78"/>
+              <line x1="78" y1="22" x2="22" y2="78"/>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#prayPattern)"/>
+      </svg>
+    </div>
+
+    <div class="prayer-section__container">
+      <div class="prayer-section__arabic reveal">
+        <svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg" class="prayer-section__calligraphy">
+          <defs>
+            <linearGradient id="calliGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d4a017"/>
+              <stop offset="50%" stop-color="#ffe066"/>
+              <stop offset="100%" stop-color="#d4a017"/>
+            </linearGradient>
+          </defs>
+          <text x="150" y="55" font-family="Amiri, serif" font-size="42" text-anchor="middle"
+                fill="url(#calliGrad)" letter-spacing="2">
+            تقبّل الله
+          </text>
+        </svg>
+      </div>
+      <p class="prayer-section__text reveal reveal--delay-1">
+        نسأل الله تعالى أن يتقبّل منّا ومنكم صالح الأعمال،<br/>
+        وأن يجعل هذا العيد مباركاً على الأمة الإسلامية جمعاء،<br/>
+        وأن يُفرّج كربة كلّ مكروب ويغفر ذنب كلّ تائب.
+      </p>
+      <div class="prayer-section__ameen reveal reveal--delay-2">آمين</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER / SIGNATURE
+  ══════════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <!-- Geometric top border -->
+    <div class="footer__border" aria-hidden="true">
+      <svg viewBox="0 0 1440 30" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="footBorderGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d4a017" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#d4a017" stop-opacity="0.8"/>
+            <stop offset="50%" stop-color="#ffe066" stop-opacity="1"/>
+            <stop offset="70%" stop-color="#d4a017" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#d4a017" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="15" x2="1440" y2="15" stroke="url(#footBorderGrad)" stroke-width="1.5"/>
+        <!-- Diamond accents -->
+        <polygon points="720,5 730,15 720,25 710,15" fill="#d4a017" opacity="0.9"/>
+        <polygon points="360,10 367,15 360,20 353,15" fill="#d4a017" opacity="0.5"/>
+        <polygon points="1080,10 1087,15 1080,20 1073,15" fill="#d4a017" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="footer__container">
+      <!-- Islamic pattern in footer -->
+      <div class="footer__rosette" aria-hidden="true">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+          <g fill="none" stroke="#d4a017" stroke-width="1.2" opacity="0.5">
+            <circle cx="60" cy="60" r="50"/>
+            <circle cx="60" cy="60" r="30"/>
+            <circle cx="60" cy="60" r="10"/>
+            <polygon points="60,10 70,30 92,30 75,47 82,68 60,56 38,68 45,47 28,30 50,30"/>
+            <polygon points="60,20 67,37 86,37 72,48 77,66 60,55 43,66 48,48 34,37 53,37"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="footer__signature">
+        <p class="footer__made-with">صُنع بـ</p>
+        <p class="footer__heart"><i class="fas fa-heart"></i></p>
+        <p class="footer__by">بواسطة <span class="footer__name">AIT</span></p>
+      </div>
+
+      <p class="footer__year"> هـ 1447 •  2026 م</p>
+      <p class="footer__eid">عيد أضحى مبارك وسعيد للجميع</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
